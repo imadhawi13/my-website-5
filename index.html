@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROWD - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>ROWD Login</h2>
+    <input type="text" id="username" placeholder="Enter your name">
+    <input type="password" id="password" placeholder="Enter your code">
+    <button onclick="login()">Login</button>
+    <p id="error-msg"></p>
+  </div>
+
+  <div class="dashboard" id="dashboard" style="display:none;">
+    <h2 id="welcome"></h2>
+    <div id="admin-panel" style="display:none;">
+      <button onclick="showWindow('schedule')">Schedule</button>
+      <button onclick="showWindow('events')">Events</button>
+      <button onclick="showWindow('reports')">Reports</button>
+      <button onclick="showWindow('addEmployee')">Add Employee</button>
+    </div>
+
+    <div class="window" id="schedule" style="display:none;">
+      <h3>Schedule</h3>
+      <ul id="schedule-list"></ul>
+      <button onclick="closeWindow('schedule')">Close</button>
+    </div>
+
+    <div class="window" id="events" style="display:none;">
+      <h3>Events</h3>
+      <ul id="events-list"></ul>
+      <button onclick="closeWindow('events')">Close</button>
+    </div>
+
+    <div class="window" id="reports" style="display:none;">
+      <h3>Reports from Employees</h3>
+      <ul id="reports-list"></ul>
+      <button onclick="closeWindow('reports')">Close</button>
+    </div>
+
+    <div class="window" id="addEmployee" style="display:none;">
+      <h3>Add Employee</h3>
+      <input type="text" id="newEmpName" placeholder="Employee Name">
+      <input type="password" id="newEmpCode" placeholder="Employee Code">
+      <button onclick="addEmployee()">Add</button>
+      <button onclick="closeWindow('addEmployee')">Close</button>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
